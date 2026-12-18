@@ -1,0 +1,256 @@
+/* React 校史时间轴样式：全部以 ht- 前缀命名，避免与宿主 Vue 页面样式互相污染 */
+
+.ht {
+  --ht-primary: #8c1c13;
+  --ht-border: #eae4da;
+  --ht-bg: #ffffff;
+  --ht-text: #2f2f2f;
+  --ht-text-secondary: #7a7a7a;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  color: var(--ht-text);
+}
+
+/* ---------------- 年代筛选 ---------------- */
+
+.ht-eras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 16px;
+  background: var(--ht-bg);
+  border: 1px solid var(--ht-border);
+  border-radius: 10px;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.ht-era {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: 1px solid var(--ht-border);
+  border-radius: 999px;
+  background: #faf8f5;
+  color: #4a4a4a;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ht-era:hover {
+  border-color: var(--ht-primary);
+  color: var(--ht-primary);
+}
+
+.ht-era.is-active {
+  background: var(--ht-primary);
+  border-color: var(--ht-primary);
+  color: #fff;
+}
+
+.ht-era__count {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+/* ---------------- 分组与时间轴 ---------------- */
+
+.ht-body {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.ht-era-group__title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 14px;
+}
+
+.ht-era-group__badge {
+  padding: 3px 12px;
+  border-radius: 6px;
+  background: rgba(140, 28, 19, 0.08);
+  color: var(--ht-primary);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.ht-era-group__line {
+  flex: 1;
+  height: 1px;
+  background: var(--ht-border);
+}
+
+.ht-list {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 26px;
+  list-style: none;
+}
+
+/* 纵向主轴 */
+.ht-list::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 7px;
+  width: 2px;
+  background: linear-gradient(180deg, rgba(140, 28, 19, 0.35), rgba(140, 28, 19, 0.08));
+}
+
+.ht-item {
+  position: relative;
+  padding-bottom: 14px;
+}
+
+.ht-item:last-child {
+  padding-bottom: 0;
+}
+
+.ht-item__axis {
+  position: absolute;
+  top: 18px;
+  left: -24px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--ht-primary);
+}
+
+/* ---------------- 事件卡片 ---------------- */
+
+.ht-card {
+  padding: 14px 16px;
+  background: var(--ht-bg);
+  border: 1px solid var(--ht-border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.ht-card:hover {
+  border-color: rgba(140, 28, 19, 0.45);
+  box-shadow: 0 6px 18px rgba(31, 36, 48, 0.08);
+  transform: translateY(-1px);
+}
+
+.ht-card:focus-visible {
+  outline: 2px solid var(--ht-primary);
+  outline-offset: 2px;
+}
+
+.ht-card.is-active {
+  border-color: var(--ht-primary);
+}
+
+.ht-card.is-expanded {
+  border-color: var(--ht-primary);
+  box-shadow: 0 8px 22px rgba(140, 28, 19, 0.12);
+}
+
+.ht-card__header {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.ht-card__time {
+  flex: 0 0 auto;
+  color: var(--ht-primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ht-card__title {
+  flex: 1;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.ht-card__toggle {
+  flex: 0 0 auto;
+  color: var(--ht-text-secondary);
+  font-size: 12px;
+}
+
+.ht-card__summary {
+  margin: 8px 0 0;
+  color: var(--ht-text-secondary);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.ht-card__detail {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--ht-border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ht-card__image {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #f3efe8;
+}
+
+.ht-card__desc {
+  margin: 0;
+  color: var(--ht-text);
+  font-size: 14px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+/* ---------------- 空状态 ---------------- */
+
+.ht-empty {
+  padding: 48px 24px;
+  text-align: center;
+  background: var(--ht-bg);
+  border: 1px dashed var(--ht-border);
+  border-radius: 10px;
+}
+
+.ht-empty__title {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.ht-empty__desc {
+  margin: 0;
+  color: var(--ht-text-secondary);
+  font-size: 13px;
+}
+
+/* ---------------- 响应式 ---------------- */
+
+@media (max-width: 768px) {
+  .ht-card__header {
+    flex-wrap: wrap;
+  }
+
+  .ht-card__title {
+    flex: 1 1 100%;
+  }
+
+  .ht-list {
+    padding-left: 20px;
+  }
+}

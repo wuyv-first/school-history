@@ -1,0 +1,40 @@
+/* 全局基础样式：只做重置与主题变量，组件样式一律放在各自 SFC 内 */
+:root {
+  --color-primary: #8c1c13;
+  --color-text: #2f2f2f;
+  --color-text-secondary: #6b6b6b;
+  --color-bg: #f7f5f1;
+  --color-border: #eae4da;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  color: var(--color-text);
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 600;
+}

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.school.history.mapper.ArticleMapper">
+
+    <!--
+      公共列片段。
+      注意：自定义 SQL 不会自动附加逻辑删除条件，必须显式写 a.is_deleted = 0。
+    -->
+    <sql id="ArticleListColumns">
+        a.id,
+        a.title,
+        a.category_id,
+        a.cover_url,
+        a.summary,
+        a.author,
+        a.status,
+        a.view_count,
+        a.is_top,
+        a.publish_time,
+        a.create_time,
+        c.name AS category_name
+    </sql>
+
+    <!-- 文章分页：支持关键词（标题/摘要）、分类、状态三个可选条件 -->
+    <select id="selectArticlePage" resultType="com.school.history.vo.ArticleListVO">
+        SELECT
+        <include refid="ArticleListColumns"/>
+        FROM article a
+        LEFT JOIN category c ON c.id = a.category_id AND c.is_deleted = 0
+        WHERE a.is_deleted = 0
+        <if test="status != null">
+            AND a.status = #{status}
+        </if>
+        <if test="categoryId != null">
+            AND a.category_id = #{categoryId}
+        </if>
+        <if test="keyword != null and keyword != ''">
+            AND (a.title LIKE CONCAT('%', #{keyword}, '%') OR a.summary LIKE CONCAT('%', #{keyword}, '%'))
+        </if>
+        ORDER BY a.is_top DESC, COALESCE(a.publish_time, a.create_time) DESC, a.id DESC
+    </select>
+
+    <!-- 文章详情：含正文；逻辑删除的数据不返回 -->
+    <select id="selectArticleDetail" resultType="com.school.history.vo.ArticleDetailVO">
+        SELECT
+        <include refid="ArticleListColumns"/>,
+        a.content,
+        a.update_time
+        FROM article a
+        LEFT JOIN category c ON c.id = a.category_id AND c.is_deleted = 0
+        WHERE a.id = #{id}
+        AND a.is_deleted = 0
+    </select>
+
+    <!-- 浏览量自增：数据库侧原子操作，避免"读-改-写"并发覆盖 -->
+    <update id="increaseViewCount">
+        UPDATE article
+        SET view_count = view_count + 1
+        WHERE id = #{id}
+          AND is_deleted = 0
+    </update>
+
+</mapper>

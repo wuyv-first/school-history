@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.school.history.mapper.SysUserRoleMapper">
+
+    <!--
+      授予角色：唯一键 (user_id, role_id) 冲突时复用原行并把 is_deleted 置回 0。
+      这样既遵守"只做逻辑删除"的约定，又不会因唯一键冲突导致二次授权失败。
+    -->
+    <insert id="insertOrRevive">
+        INSERT INTO sys_user_role (user_id, role_id, create_time, update_time, is_deleted)
+        VALUES (#{userId}, #{roleId}, NOW(), NOW(), 0)
+        ON DUPLICATE KEY UPDATE is_deleted = 0, update_time = NOW()
+    </insert>
+
+</mapper>
