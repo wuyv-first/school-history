@@ -12,5 +12,5 @@ WORKDIR /app
 ENV TZ=Asia/Shanghai
 COPY --from=build /build/target/school-history.jar /app/app.jar
 EXPOSE 8080
-# Render 注入 PORT 环境变量，启动参数显式指向它；MaxRAMPercentage 防 512MB 免费实例 OOM
+# 兼容 Zeabur / Render 等平台注入的 PORT 环境变量，未注入时回退 8080；MaxRAMPercentage 防免费实例 OOM
 ENTRYPOINT ["sh", "-c", "java -XX:MaxRAMPercentage=70 -Duser.timezone=Asia/Shanghai -jar /app/app.jar --server.port=${PORT:-8080}"]
