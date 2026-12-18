@@ -1,0 +1,37 @@
+# ===== Java / Maven =====
+backend/target/
+*.class
+*.jar
+!backend/.mvn/wrapper/maven-wrapper.jar
+*.log
+hs_err_pid*
+
+# ===== Node / 前端 =====
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/coverage/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ===== 编辑器 / IDE =====
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.sw?
+
+# ===== 运行时产物 / 截图 =====
+.screenshots/
+*.png.tmp
+
+# ===== 系统文件 =====
+.DS_Store
+Thumbs.db
+
+# ===== 环境变量（含密钥的本地覆盖文件） =====
+.env.local
+.env.*.local
